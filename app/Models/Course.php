@@ -4,26 +4,20 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use App\Models\AcademicPeriod;
-use App\Models\Teacher;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use App\Models\Student;
+use App\Models\Enrollment;
 class Course extends Model
 {
-    protected $fillable = ['nombre'];
-
-
-    public function teacher() {
-        return $this->belongsTo(Teacher::class);
+    use HasFactory;
+    use SoftDeletes;
+    public function enrollments()
+    {
+        return $this->hasMany(Enrollment::class);
     }
 
-    public function academicPeriod() {
-        return $this->belongsTo(AcademicPeriod::class);
-    }
-
-    public function students() {
+    public function students()
+    {
         return $this->belongsToMany(Student::class, 'enrollments');
     }
-
-    /** @use HasFactory<\Database\Factories\CourseFactory> */
-    use HasFactory;
 }

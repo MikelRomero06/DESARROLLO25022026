@@ -14,6 +14,7 @@ class StudentController extends Controller
     public function index()
     {
         return Inertia::render('Students/Index');
+
     }
 
     /**
@@ -25,42 +26,12 @@ class StudentController extends Controller
     }
 
     /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(Student $student)
-    {
-        //
-    }
-
-    /**
      * Show the form for editing the specified resource.
      */
     public function edit(Student $student)
     {
-        return Inertia::render('Students/Edit');
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Student $student)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Student $student)
-    {
-        //
+        return Inertia::render('Students/Edit', [
+            'student' => $student
+        ]);
     }
 }

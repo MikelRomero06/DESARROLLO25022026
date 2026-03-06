@@ -40,6 +40,13 @@ const showingNavigationDropdown = ref(false);
                                 >
                                     Dashboard
                                 </NavLink>
+
+                                <NavLink
+                                    :href="route('student.index')"
+                                    :active="route().current('student.index')"
+                                >
+                                    Estudiante
+                                </NavLink>
                             </div>
                         </div>
 
@@ -206,7 +213,7 @@ const showingNavigationDropdown = ref(false);
             >
                 <v-list>
                     <v-list-item
-                        prepend-avatar="https://randomuser.me/api/portraits/women/85.jpg"
+                        prepend-avatar="https://i.pinimg.com/1200x/b6/7b/66/b67b668d7158846f2ac560ed74aa3346.jpg"
                         subtitle="sandra_a88@gmailcom"
                         title="Sandra Adams"
                     ></v-list-item>
@@ -215,7 +222,8 @@ const showingNavigationDropdown = ref(false);
                 <v-divider></v-divider>
 
                 <v-list density="compact" nav>
-                    <v-list-item prepend-icon="mdi-folder" title="My Files" value="myfiles"></v-list-item>
+                    <v-list-item prepend-icon="mdi-account" title="Estudiantes" value="Estudiantes">
+                    </v-list-item>
                     <v-list-item prepend-icon="mdi-account-multiple" title="Shared with me" value="shared"></v-list-item>
                     <v-list-item prepend-icon="mdi-star" title="Starred" value="starred"></v-list-item>
                 </v-list>

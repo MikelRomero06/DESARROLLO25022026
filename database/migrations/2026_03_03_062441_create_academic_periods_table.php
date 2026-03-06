@@ -11,13 +11,19 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('students', function (Blueprint $table) {
+        Schema::create('academic_periods', function (Blueprint $table) {
             $table->id();
-            $table->string('nombre');
-            $table->string('apellido');
-            $table->integer('telefono');
-            $table->string('correo');
+            $table->string('name')->unique(); // Ej: 2026-I
+
+            $table->date('start_date');
+
+            $table->date('end_date');
+
+            $table->enum('status', ['active', 'closed'])
+                ->default('active');
+
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 
@@ -26,6 +32,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('students');
+        Schema::dropIfExists('academic_periods');
     }
 };

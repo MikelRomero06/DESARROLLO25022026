@@ -6,7 +6,6 @@ import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout.vue";
 <template>
     <AuthenticatedLayout>
 
-    <h1> HOLA </h1>
     </AuthenticatedLayout>
 </template>
 

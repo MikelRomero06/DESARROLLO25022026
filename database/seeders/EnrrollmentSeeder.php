@@ -5,7 +5,7 @@ namespace Database\Seeders;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
-class EnrollmentsSeeder extends Seeder
+class EnrrollmentSeeder extends Seeder
 {
     /**
      * Run the database seeds.
