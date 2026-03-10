@@ -2,64 +2,70 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Teacher;
+use App\Models\Student;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
 
 class TeacherController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+    // Mostrar lista de profesores (filtrados por rol)
     public function index()
     {
-        //
+        return Inertia::render('Teachers/Index', [
+            'teachers' => Student::where('role', 'teacher')->get()
+        ]);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
+    // Formulario de creación
     public function create()
     {
-        //
+        return Inertia::render('Teachers/Create');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
+    // Guardar nuevo profesor
     public function store(Request $request)
     {
-        //
+        $data = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|unique:students,email',
+        ]);
+
+        // Asignamos el rol 'teacher' automáticamente
+        $data['role'] = 'teacher';
+
+        Student::create($data);
+
+        return redirect()->route('teachers.index')->with('success', 'Profesor creado correctamente');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Teacher $teacher)
+    // Edición de profesor
+    public function edit($id)
     {
-        //
+        $teacher = Student::where('role', 'teacher')->findOrFail($id);
+        return Inertia::render('Teachers/Edit', ['teacher' => $teacher]);
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Teacher $teacher)
+    // Actualizar datos
+    public function update(Request $request, $id)
     {
-        //
+        $teacher = Student::where('role', 'teacher')->findOrFail($id);
+
+        $data = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|unique:students,email,' . $teacher->id,
+        ]);
+
+        $teacher->update($data);
+
+        return redirect()->route('teachers.index');
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Teacher $teacher)
+    // Eliminar profesor (SoftDelete)
+    public function destroy($id)
     {
-        //
-    }
+        $teacher = Student::where('role', 'teacher')->findOrFail($id);
+        $teacher->delete();
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Teacher $teacher)
-    {
-        //
+        return redirect()->route('teachers.index');
     }
 }

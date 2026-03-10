@@ -42,10 +42,17 @@ const showingNavigationDropdown = ref(false);
                                 </NavLink>
 
                                 <NavLink
-                                    :href="route('student.index')"
-                                    :active="route().current('student.index')"
+                                    :href="route('student.create')"
+                                    :active="route().current('student.create')"
                                 >
                                     Estudiante
+                                </NavLink>
+
+                                <NavLink
+                                    :href="route('teachers.index')"
+                                    :active="route().current('teachers.index')"
+                                >
+                                    Profesores
                                 </NavLink>
                             </div>
                         </div>

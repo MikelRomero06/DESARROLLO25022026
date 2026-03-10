@@ -16,15 +16,10 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // 1. Usuario de prueba
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        // 1. Creamos 20 Estudiantes normales
+        \App\Models\Student::factory(20)->create();
 
-
-        $this->call([
-            StudentSeeder::class,
-        ]);
+        // 2. Creamos 10 Profesores usando el estado que definimos arriba
+        \App\Models\Student::factory(10)->teacher()->create();
     }
 }

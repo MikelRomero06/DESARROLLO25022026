@@ -5,13 +5,20 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use App\Models\Faculty;
-use App\Models\Enrollment;
-use App\Models\Course;
+
 class Student extends Model
 {
     use HasFactory;
     use SoftDeletes;
+
+    protected $fillable = [
+        'name',
+        'email',
+        'role',
+        'faculty_id'
+    ];
+
+    // 2. Relaciones existentes
     public function faculty()
     {
         return $this->belongsTo(Faculty::class);
