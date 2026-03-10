@@ -2,22 +2,27 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletes;
-use App\Models\Student;
-use App\Models\Enrollment;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
 class Course extends Model
 {
-    use HasFactory;
-    use SoftDeletes;
-    public function enrollments()
+    protected $fillable = [
+        'name', 'code', 'description', 'credits',
+        'capacity', 'status', 'teacher_id', 'academic_period_id'
+    ];
+
+    // ESTO ES LO QUE TE FALTA
+    // El nombre de esta función debe ser EXACTAMENTE "teacher"
+    public function teacher(): BelongsTo
     {
-        return $this->hasMany(Enrollment::class);
+        return $this->belongsTo(Student::class, 'teacher_id');
     }
 
-    public function students()
+    // ESTO ES LO QUE TE FALTA
+    // El nombre de esta función debe ser EXACTAMENTE "academicPeriod"
+    public function academicPeriod(): BelongsTo
     {
-        return $this->belongsToMany(Student::class, 'enrollments');
+        return $this->belongsTo(AcademicPeriod::class);
     }
 }

@@ -6,6 +6,8 @@ use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\TeacherController;
+use App\Http\Controllers\CourseController;
+use App\Http\Controllers\EnrrollmentController;
 
 Route::get('/', function () {
     return Inertia::render('Welcome', [
@@ -24,6 +26,11 @@ Route::get('/estudiante', [StudentController::class, 'index'])->name('student.in
 Route::get('/estudiantes', [StudentController::class, 'create'])->name('student.create');
 Route::get('/teachers', [TeacherController::class, 'index'])->name('teachers.index');
 Route::post('/students', [StudentController::class, 'store'])->name('student.store');
+Route::get('/cursos', [CourseController::class, 'index'])->name('courses.index');
+Route::get('/curso', [CourseController::class, 'create'])->name('courses.create');
+Route::get('/enrollment', [EnrrollmentController::class, 'index'])->name('enrollment.index');
+Route::get('/enrollments', [EnrrollmentController::class, 'create'])->name('enrollment.create');
+
 
 
 Route::middleware('auth')->group(function () {

@@ -54,6 +54,19 @@ const showingNavigationDropdown = ref(false);
                                 >
                                     Profesores
                                 </NavLink>
+
+                                <NavLink
+                                    :href="route('courses.index')"
+                                    :active="route().current('courses.index')"
+                                >
+                                    Cursos
+                                </NavLink>
+                                <NavLink
+                                    :href="route('enrollment.index')"
+                                    :active="route().current('enrollment.index')"
+                                >
+                                    Enrollment
+                                </NavLink>
                             </div>
                         </div>
 

@@ -6,9 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('courses', function (Blueprint $table) {
@@ -17,16 +14,15 @@ return new class extends Migration
             $table->string('code')->unique();
             $table->text('description')->nullable();
             $table->unsignedTinyInteger('credits');
+            $table->unsignedInteger('capacity')->nullable();
 
             $table->foreignId('teacher_id')
-                ->constrained()
+                ->constrained('teachers')
                 ->onDelete('cascade');
 
             $table->foreignId('academic_period_id')
-                ->constrained()
+                ->constrained('academic_periods')
                 ->onDelete('cascade');
-
-            $table->unsignedInteger('capacity')->nullable();
 
             $table->enum('status', ['active', 'inactive'])
                 ->default('active');
@@ -36,9 +32,6 @@ return new class extends Migration
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('courses');

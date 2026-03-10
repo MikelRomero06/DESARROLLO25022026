@@ -3,7 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Course;
+use App\Models\Student;
+use App\Models\AcademicPeriod;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
 
 class CourseController extends Controller
 {
@@ -12,7 +15,13 @@ class CourseController extends Controller
      */
     public function index()
     {
-        //
+        // Cargamos las relaciones para evitar el error de "RelationNotFound"
+        // 'teacher' y 'academicPeriod' deben coincidir con los métodos en tu modelo Course
+        $courses = Course::with(['teacher', 'academicPeriod'])->get();
+
+        return Inertia::render('Courses/Index', [
+            'courses' => $courses
+        ]);
     }
 
     /**
@@ -20,7 +29,11 @@ class CourseController extends Controller
      */
     public function create()
     {
-        //
+        return Inertia::render('Courses/Create', [
+            // Filtramos estudiantes con rol de profesor
+            'teachers' => Student::where('role', 'teacher')->get(),
+            'periods' => AcademicPeriod::all()
+        ]);
     }
 
     /**
@@ -28,38 +41,19 @@ class CourseController extends Controller
      */
     public function store(Request $request)
     {
-        //
-    }
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'code' => 'required|string|unique:courses,code',
+            'description' => 'nullable|string',
+            'credits' => 'required|integer',
+            'capacity' => 'required|integer',
+            'teacher_id' => 'required|exists:students,id',
+            'academic_period_id' => 'required|exists:academic_periods,id',
+            'status' => 'required|string',
+        ]);
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Course $course)
-    {
-        //
-    }
+        Course::create($validated);
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Course $course)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Course $course)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Course $course)
-    {
-        //
+        return redirect()->route('courses.index');
     }
 }

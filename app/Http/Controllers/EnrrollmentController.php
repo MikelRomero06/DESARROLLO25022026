@@ -3,7 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Enrollment;
+use App\Models\Student;
+use App\Models\Course;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
 
 class EnrrollmentController extends Controller
 {
@@ -12,7 +15,9 @@ class EnrrollmentController extends Controller
      */
     public function index()
     {
-        //
+        return Inertia::render('Enrollments/Index', [
+            'enrollments' => Enrollment::with(['student', 'course'])->get()
+        ]);
     }
 
     /**
@@ -20,7 +25,10 @@ class EnrrollmentController extends Controller
      */
     public function create()
     {
-        //
+        return Inertia::render('Enrollments/Create', [
+            'students' => Student::all(),
+            'courses' => Course::all()
+        ]);
     }
 
     /**
@@ -28,7 +36,14 @@ class EnrrollmentController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'student_id' => 'required|exists:students,id',
+            'course_id' => 'required|exists:courses,id',
+        ]);
+
+        Enrollment::create($validated);
+
+        return redirect()->route('enrollments.index');
     }
 
     /**
@@ -44,7 +59,11 @@ class EnrrollmentController extends Controller
      */
     public function edit(Enrollment $enrrollment)
     {
-        //
+        return Inertia::render('Enrollments/Edit', [
+            'enrollment' => $enrrollment,
+            'students' => Student::all(),
+            'courses' => Course::all()
+        ]);
     }
 
     /**
@@ -52,7 +71,14 @@ class EnrrollmentController extends Controller
      */
     public function update(Request $request, Enrollment $enrrollment)
     {
-        //
+        $validated = $request->validate([
+            'student_id' => 'required|exists:students,id',
+            'course_id' => 'required|exists:courses,id',
+        ]);
+
+        $enrrollment->update($validated);
+
+        return redirect()->route('enrollments.index');
     }
 
     /**
@@ -60,6 +86,8 @@ class EnrrollmentController extends Controller
      */
     public function destroy(Enrollment $enrrollment)
     {
-        //
+        $enrrollment->delete();
+
+        return redirect()->route('enrollments.index');
     }
 }
