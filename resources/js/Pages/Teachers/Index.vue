@@ -33,7 +33,7 @@ defineProps({
                             <td>{{ teacher.email }}</td>
                             <td>
                                 <v-chip size="small" color="blue" variant="flat">
-                                    {{ teacher.role }}
+                                    {{ teacher.cargo }}
                                 </v-chip>
                             </td>
                         </tr>

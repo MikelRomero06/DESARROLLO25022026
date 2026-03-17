@@ -2,26 +2,25 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory; // Put it here
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Course extends Model
 {
+    use HasFactory; // And here
+
     protected $fillable = [
         'name', 'code', 'description', 'credits',
-        'capacity', 'status', 'teacher_id', 'academic_period_id'
+        'capacity', 'teacher_id', 'academic_period_id', 'status'
     ];
 
-    // ESTO ES LO QUE TE FALTA
-    // El nombre de esta función debe ser EXACTAMENTE "teacher"
-    public function teacher(): BelongsTo
+    // Make sure these relationship names match your Controller's "with" call
+    public function teacher()
     {
         return $this->belongsTo(Student::class, 'teacher_id');
     }
 
-    // ESTO ES LO QUE TE FALTA
-    // El nombre de esta función debe ser EXACTAMENTE "academicPeriod"
-    public function academicPeriod(): BelongsTo
+    public function academicPeriod()
     {
         return $this->belongsTo(AcademicPeriod::class);
     }

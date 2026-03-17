@@ -15,8 +15,10 @@ class EnrrollmentController extends Controller
      */
     public function index()
     {
+        $enrollments = Enrollment::with(['student', 'course'])->get();
+
         return Inertia::render('Enrollments/Index', [
-            'enrollments' => Enrollment::with(['student', 'course'])->get()
+            'enrollments' => $enrollments
         ]);
     }
 
@@ -59,7 +61,7 @@ class EnrrollmentController extends Controller
      */
     public function edit(Enrollment $enrrollment)
     {
-        return Inertia::render('Enrollments/Edit', [
+        return Inertia::render('Enrrollments/Edit', [
             'enrollment' => $enrrollment,
             'students' => Student::all(),
             'courses' => Course::all()

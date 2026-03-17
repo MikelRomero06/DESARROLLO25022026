@@ -17,6 +17,7 @@ class StudentController extends Controller
             // Filtramos por rol 'student' para no mezclar con profesores
             'students' => Student::where('role', 'student')->get()
         ]);
+
     }
 
     public function create() {

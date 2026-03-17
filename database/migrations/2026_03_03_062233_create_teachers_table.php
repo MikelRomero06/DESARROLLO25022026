@@ -15,11 +15,10 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('email')->unique();
-            $table->string('specialty');
+            $table->string('cargo'); // <--- Asegúrate de que esta línea esté aquí
             $table->timestamps();
         });
     }
-
 
     /**
      * Reverse the migrations.

@@ -11,8 +11,10 @@ class TeacherController extends Controller
     // Mostrar lista de profesores (filtrados por rol)
     public function index()
     {
+        $teachers = \App\Models\Teacher::all();
+
         return Inertia::render('Teachers/Index', [
-            'teachers' => Student::where('role', 'teacher')->get()
+            'teachers' => $teachers
         ]);
     }
 

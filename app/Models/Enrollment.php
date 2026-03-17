@@ -7,19 +7,19 @@ use Illuminate\Database\Eloquent\Model;
 use App\Models\Student;
 use App\Models\Course;
 use App\Models\Grade;
+
 class Enrollment extends Model
 {
     use HasFactory;
 
-    public function student()
-    {
+    public function student() {
         return $this->belongsTo(Student::class);
     }
 
-    public function course()
-    {
+    public function course() {
         return $this->belongsTo(Course::class);
     }
+
 
     public function grade()
     {

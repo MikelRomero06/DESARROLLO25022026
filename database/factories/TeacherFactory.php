@@ -19,7 +19,7 @@ class TeacherFactory extends Factory
         return [
             'name' => $this->faker->name(),
             'email' => $this->faker->unique()->safeEmail(),
-            'specialty' => $this->faker->jobTitle(),
+            'cargo' => $this->faker->randomElement(['ICC', 'INDUSTRIAL', 'CIVIL']),
         ];
     }
 }

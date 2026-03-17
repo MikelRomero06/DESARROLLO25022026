@@ -9,5 +9,5 @@ class Teacher extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['name', 'email', 'specialty'];
+    protected $fillable = ['name', 'email', 'cargo'];
 }

@@ -11,8 +11,8 @@ class CourseFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => $this->faker->unique()->sentence(2),
-            'code' => $this->faker->unique()->bothify('CURSO-####'),
+            'name' => $this->faker->randomElement(['ICC', 'INDUSTRIAL', 'CIVIL']),
+            'code' => $this->faker->unique()->bothify('??-###'),
             'description' => $this->faker->paragraph(),
             'credits' => $this->faker->numberBetween(1, 5),
             'capacity' => $this->faker->numberBetween(20, 50),
