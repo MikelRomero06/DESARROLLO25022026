@@ -13,8 +13,9 @@ return new class extends Migration
     {
         Schema::create('faculties', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->string('description')->nullable();
+            $table->string('name'); // QUITAMOS EL ->unique() DE AQUÍ
+            $table->string('code')->unique(); // El código sí puede ser único (ej: ICC-1, ICC-2)
+            $table->text('description')->nullable();
             $table->timestamps();
             $table->softDeletes();
         });

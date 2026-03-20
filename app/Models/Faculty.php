@@ -5,14 +5,16 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use App\Models\Student;
+
 class Faculty extends Model
 {
-    use HasFactory;
-    use SoftDeletes;
-    protected $fillable =['name'];
-    public function students()
+    use HasFactory, SoftDeletes;
+
+    protected $fillable = ['name', 'code', 'description'];
+
+    // Relación: Una facultad tiene muchos profesores
+    public function teachers()
     {
-        return $this->hasMany(Student::class);
+        return $this->hasMany(Teacher::class);
     }
 }

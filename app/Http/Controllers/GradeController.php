@@ -3,63 +3,36 @@
 namespace App\Http\Controllers;
 
 use App\Models\Grade;
+use Inertia\Inertia;
 use Illuminate\Http\Request;
 
 class GradeController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
+        // Traemos la nota con toda su genealogía
+        $grades = Grade::with([
+            'enrollment.student',
+            'enrollment.course'
+        ])->latest()->get();
+
+        return Inertia::render('Grades/Index', [
+            'grades' => $grades
+        ]);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
-    }
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'score' => 'required|numeric|min:0|max:100',
+            'weight' => 'required|numeric|min:1|max:100',
+            'evaluation_date' => 'required|date',
+            'enrollment_id' => 'required|exists:enrollments,id',
+        ]);
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Grade $grade)
-    {
-        //
-    }
+        Grade::create($validated);
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Grade $grade)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Grade $grade)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Grade $grade)
-    {
-        //
+        return redirect()->back()->with('message', 'Calificación registrada con éxito');
     }
 }

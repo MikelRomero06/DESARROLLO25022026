@@ -3,63 +3,27 @@
 namespace App\Http\Controllers;
 
 use App\Models\Faculty;
+use Inertia\Inertia;
 use Illuminate\Http\Request;
 
 class FacultyController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
+        return Inertia::render('Faculties/Index', [
+            'faculties' => Faculty::withCount('teachers')->get() // Incluye cuántos profes hay por facultad
+        ]);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
-    }
+        $validated = $request->validate([
+            'name' => 'required|unique:faculties|max:255',
+            'code' => 'required|unique:faculties|max:10',
+            'description' => 'nullable'
+        ]);
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Faculty $faculty)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Faculty $faculty)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Faculty $faculty)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Faculty $faculty)
-    {
-        //
+        Faculty::create($validated);
+        return redirect()->back();
     }
 }
